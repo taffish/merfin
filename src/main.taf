@@ -1,2 +1,2 @@
-<taf-app:container:ghcr.io/taffish/merfin:1.1-r1>
+<taf-app:container:ghcr.io/taffish/merfin:1.1-r2>
 merfin ::*ARGV*::

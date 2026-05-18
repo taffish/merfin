@@ -2,7 +2,7 @@
 name = "merfin"
 kind = "tool"
 version = "1.1"
-release = 1
+release = 2
 license = "Apache-2.0"
 main = "src/main.taf"
 
@@ -23,7 +23,7 @@ keywords = ["merfin", "meryl", "k-mer", "assembly-polishing", "variant-filtering
 description = "Merfin improves variant filtering, assembly evaluation, and polishing through k-mer validation."
 
 [container]
-image = "ghcr.io/taffish/merfin:1.1-r1"
+image = "ghcr.io/taffish/merfin:1.1-r2"
 dockerfile = "docker/Dockerfile"
 build_platforms = "linux/amd64,linux/arm64"
 
@@ -46,4 +46,4 @@ strip_prefix = "v"
 backend = "docker"
 timeout = 180
 exist = ["merfin", "meryl", "gzip", "bzip2", "xz"]
-test = ["test \"$(cat /usr/local/share/doc/merfin/VERSION)\" = '1.1'", "test \"$(cat /usr/local/share/doc/merfin/MERYL_COMMIT)\" = 'd8f336f791b92c2a265e70bba9f995621b67d195'", "merfin 2>&1 | grep -F 'usage:' >/dev/null", "merfin 2>&1 | grep -F -- '-loose (least conservative)' >/dev/null", "meryl -h 2>&1 | grep -F 'COMMANDS:' >/dev/null", "ldd \"$(command -v merfin)\" | grep -F 'libgomp' >/dev/null", "mkdir -p /tmp/taf-merfin-smoke && cd /tmp/taf-merfin-smoke && printf '>toy\\nACGTACGTACGTACGTACGTACGTACGTACGT\\n' > seq.fa && meryl count memory=0.1 threads=1 k=21 seq.fa output read.meryl >/dev/null 2> meryl.log && test -d read.meryl && meryl histogram read.meryl > read.hist && test -s read.hist && merfin -hist -sequence seq.fa -readmers read.meryl -peak 1 -output merfin.hist -threads 1 > merfin.out 2> merfin.log && test -s merfin.hist && grep -F 'Merfin QV*' merfin.log >/dev/null && grep -F 'Bye!' merfin.log >/dev/null"]
+test = ["test \"$(cat /usr/local/share/doc/merfin/VERSION)\" = '1.1'", "test \"$(cat /usr/local/share/doc/merfin/MERYL_COMMIT)\" = 'd8f336f791b92c2a265e70bba9f995621b67d195'", "merfin --version 2>&1 | grep -F 'merfin 1.1' >/dev/null", "meryl --version 2>&1 | grep -F 'merfin 1.1' >/dev/null", "merfin 2>&1 | grep -F 'usage:' >/dev/null", "merfin 2>&1 | grep -F -- '-loose (least conservative)' >/dev/null", "meryl -h 2>&1 | grep -F 'COMMANDS:' >/dev/null", "ldd \"$(command -v merfin)\" | grep -F 'libgomp' >/dev/null", "mkdir -p /tmp/taf-merfin-smoke && cd /tmp/taf-merfin-smoke && printf '>toy\\nACGTACGTACGTACGTACGTACGTACGTACGT\\n' > seq.fa && meryl count memory=0.1 threads=1 k=21 seq.fa output read.meryl >/dev/null 2> meryl.log && test -d read.meryl && meryl histogram read.meryl > read.hist && test -s read.hist && merfin -hist -sequence seq.fa -readmers read.meryl -peak 1 -output merfin.hist -threads 1 > merfin.out 2> merfin.log && test -s merfin.hist && grep -F 'Merfin QV*' merfin.log >/dev/null && grep -F 'Bye!' merfin.log >/dev/null"]

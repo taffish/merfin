@@ -21,7 +21,7 @@ taf install merfin
 Install the exact release:
 
 ```sh
-taf install merfin 1.1-r1
+taf install merfin 1.1-r2
 ```
 
 For local testing before the app is published to the public index:
@@ -49,6 +49,13 @@ Show upstream Merfin usage:
 ```sh
 taf-merfin merfin
 taf-merfin --
+```
+
+Show upstream build version strings:
+
+```sh
+taf-merfin merfin --version
+taf-merfin meryl --version
 ```
 
 Show meryl help:
@@ -155,9 +162,9 @@ Common inputs:
 ```text
 name: merfin
 command: taf-merfin
-version: 1.1-r1
+version: 1.1-r2
 kind: tool
-image: ghcr.io/taffish/merfin:1.1-r1
+image: ghcr.io/taffish/merfin:1.1-r2
 ```
 
 ## Container
@@ -181,6 +188,14 @@ upstream Merfin README, LICENSE, and scripts under /usr/local/share/doc/merfin
 meryl and meryl-utility README.licenses files for bundled source attribution
 ```
 
+The upstream release archive does not include `.git` metadata. Upstream's
+version-generation script otherwise falls back to the stale string
+`merfin snapshot (v1.0)` during tarball builds. This `1.1-r2` package patches
+that fallback at build time so `merfin --version` and the vendored
+`meryl --version` report the packaged Merfin release as `merfin 1.1`. The
+bundled meryl provenance remains the upstream Merfin `v1.1` submodule commit
+listed above, not a standalone Meryl release version.
+
 The image is built and validated for:
 
 ```text
@@ -201,6 +216,7 @@ The TAFFISH smoke metadata checks:
 exist: merfin, meryl, gzip, bzip2, xz
 test:  packaged Merfin version file reports 1.1
 test:  packaged meryl submodule commit matches the upstream v1.1 gitlink
+test:  merfin --version and vendored meryl --version report merfin 1.1
 test:  Merfin usage exposes v1.1 polishing modes such as -loose and -strict
 test:  meryl help is available
 test:  merfin links against libgomp for OpenMP runtime support

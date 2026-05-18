@@ -61,6 +61,10 @@ RUN set -eux; \
       -o meryl-utility.tar.gz; \
     echo "${MERYL_UTILITY_SOURCE_SHA256}  meryl-utility.tar.gz" | sha256sum -c -; \
     tar -xzf meryl-utility.tar.gz -C src/utility --strip-components=1; \
+    sed -i \
+      -e 's/my $label    = "snapshot";/my $label    = "release";/' \
+      -e 's/my $minor    = "0";/my $minor    = "1";/' \
+      scripts/version_update.pl; \
     cd src; \
     make -j"$(nproc)" BUILDOPTIMIZED=1; \
     mkdir -p /opt/merfin/bin \
@@ -76,6 +80,8 @@ RUN set -eux; \
     printf "%s\n" "${MERFIN_VERSION}" > /opt/merfin/share/doc/merfin/VERSION; \
     printf "%s\n" "${MERYL_COMMIT}" > /opt/merfin/share/doc/merfin/MERYL_COMMIT; \
     printf "%s\n" "${MERYL_UTILITY_COMMIT}" > /opt/merfin/share/doc/merfin/MERYL_UTILITY_COMMIT; \
+    /opt/merfin/bin/merfin --version 2>&1 | grep -F "merfin 1.1" >/dev/null; \
+    /opt/merfin/bin/meryl --version 2>&1 | grep -F "merfin 1.1" >/dev/null; \
     /opt/merfin/bin/merfin 2>&1 | grep -F "usage:" >/dev/null; \
     /opt/merfin/bin/merfin 2>&1 | grep -F -- "-loose (least conservative)" >/dev/null; \
     /opt/merfin/bin/meryl -h 2>&1 | grep -F "COMMANDS:" >/dev/null
@@ -120,6 +126,8 @@ COPY --from=builder /opt/merfin/share/doc/merfin/ /usr/local/share/doc/merfin/
 RUN set -eux; \
     test "$(cat /usr/local/share/doc/merfin/VERSION)" = "${MERFIN_VERSION}"; \
     test "$(cat /usr/local/share/doc/merfin/MERYL_COMMIT)" = "${MERYL_COMMIT}"; \
+    merfin --version 2>&1 | grep -F "merfin 1.1" >/dev/null; \
+    meryl --version 2>&1 | grep -F "merfin 1.1" >/dev/null; \
     merfin 2>&1 | grep -F "usage:" >/dev/null; \
     merfin 2>&1 | grep -F -- "-loose (least conservative)" >/dev/null; \
     meryl -h 2>&1 | grep -F "COMMANDS:" >/dev/null; \

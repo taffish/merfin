@@ -1,4 +1,4 @@
-taf-merfin 1.1-r1
+taf-merfin 1.1-r2
 
 Usage:
   taf-merfin [TAF-APP-OPTION]
@@ -17,6 +17,8 @@ Upstream help:
   taf-merfin merfin
   taf-merfin -- 
   taf-merfin meryl -h
+  taf-merfin merfin --version
+  taf-merfin meryl --version
 
 Recommended examples:
   taf-merfin meryl count k=21 reads.fa output reads.meryl
@@ -55,9 +57,11 @@ Notes:
   - The image also includes meryl because Merfin workflows require meryl
     databases. Use "taf-merfin meryl ..." to count, inspect, or transform
     k-mers in the same container environment.
-  - TAFFISH wrapper help and version are handled by taf-merfin itself. Upstream
-    Merfin does not expose a separate --version option; this app records the
-    packaged upstream version as 1.1 in /usr/local/share/doc/merfin/VERSION.
+  - TAFFISH wrapper help and version are handled by taf-merfin itself. The
+    packaged upstream version is also recorded as 1.1 in
+    /usr/local/share/doc/merfin/VERSION. This r2 image patches the upstream
+    source-tarball version fallback so "taf-merfin merfin --version" no longer
+    reports the stale "snapshot (v1.0)" string.
   - Input FASTA/FASTQ and VCF files may be uncompressed or compressed with
     gzip, bzip2, or xz; those decompression tools are included in the image.
   - GenomeScope 2.0 is recommended upstream for estimating peaks and fitted
@@ -71,7 +75,7 @@ Notes:
     directory or from mounted user paths.
 
 Container:
-  image: ghcr.io/taffish/merfin:1.1-r1
+  image: ghcr.io/taffish/merfin:1.1-r2
   supported backends: apptainer, podman, docker
   supported platforms: linux/amd64, linux/arm64
 
