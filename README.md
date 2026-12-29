@@ -1,34 +1,33 @@
-# taf-merfin
+# Merfin
 
-TAFFISH wrapper for [Merfin](https://github.com/arangrhie/merfin), a k-mer
-based tool for improved variant filtering, assembly evaluation, and polishing
-through k-mer validation.
+Merfin uses k-mer counts to evaluate genome assemblies, filter variant calls and polish consensus sequences.
 
-This repository packages upstream Merfin 1.1 as a TAFFISH tool app. The image
-builds Merfin from the upstream `v1.1` source tag and vendors the exact meryl
-submodule commits recorded by that tag, so the container exposes both `merfin`
-and `meryl` through the versioned `taf-merfin` wrapper.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `merfin` · `1.1-r2` · [Upstream](https://github.com/arangrhie/merfin) · [TAFFISH Hub](https://taffish.github.io/en/apps/merfin/1.1-r2/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
 
 ```sh
 taf update
-taf install merfin
-```
-
-Install the exact release:
-
-```sh
 taf install merfin 1.1-r2
 ```
 
-For local testing before the app is published to the public index:
+## Quick Start
+
+Place the read FASTA `reads.fa` in a writable directory with space for a new `reads.meryl/` database.
 
 ```sh
-taf install --from .
+taf-merfin-v1.1-r2 meryl count k=21 reads.fa output reads.meryl
 ```
+
+Look for the `reads.meryl/` directory containing the 21-mer counts. This step builds the database only.
 
 ## Usage
 
@@ -128,7 +127,7 @@ taf-merfin merfin -hist ...
 taf-merfin meryl count ...
 ```
 
-## Modes
+### Modes
 
 Merfin modes included in this package:
 
@@ -157,7 +156,62 @@ Common inputs:
 -memory N        Memory limit in GB for k-mer lookup tables
 ```
 
-## Package
+### TAFFISH help
+
+```sh
+taf-merfin-v1.1-r2 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/merfin/1.1-r2/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+Merfin accepts assembly or consensus sequences in FASTA or FASTQ and variant calls in VCF. These files may be plain or compressed with gzip, bzip2 or xz. Depending on the mode, the output name denotes a file or a prefix.
+
+## Technical Details
+
+Release: [v1.1-r2](https://github.com/taffish/merfin/tree/v1.1-r2) · [Package manifest](https://github.com/taffish/merfin/blob/02cbb19b62c58426ca8639bce16bbc1f08487407/taffish.toml) · Image: `ghcr.io/taffish/merfin:1.1-r2`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [Merfin](https://github.com/arangrhie/merfin), a k-mer
+based tool for improved variant filtering, assembly evaluation, and polishing
+through k-mer validation.
+
+This repository packages upstream Merfin 1.1 as a TAFFISH tool app. The image
+builds Merfin from the upstream `v1.1` source tag and vendors the exact meryl
+submodule commits recorded by that tag, so the container exposes both `merfin`
+and `meryl` through the versioned `taf-merfin` wrapper.
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install merfin
+```
+
+Install the exact release:
+
+```sh
+taf install merfin 1.1-r2
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>Package</summary>
 
 ```text
 name: merfin
@@ -167,7 +221,10 @@ kind: tool
 image: ghcr.io/taffish/merfin:1.1-r2
 ```
 
-## Container
+</details>
+
+<details>
+<summary>Container</summary>
 
 The container image is built from `docker/Dockerfile`. It starts from
 `debian:12-slim`, downloads and verifies:
@@ -208,7 +265,10 @@ tabix, wigToBigWig, R plotting dependencies, aligners, or variant callers.
 Those are separate workflow steps and should be composed with other TAFFISH
 apps or local tools when needed.
 
-## Smoke Test
+</details>
+
+<details>
+<summary>Smoke Test</summary>
 
 The TAFFISH smoke metadata checks:
 
@@ -229,7 +289,15 @@ creation, and a minimal Merfin histogram path. It does not validate biological
 polishing accuracy, large-genome memory behavior, fitted probability tables, or
 variant filtering on real VCF inputs.
 
-## Upstream
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: Apache-2.0.
+
+### Upstream
 
 - Project: Merfin
 - Source: <https://github.com/arangrhie/merfin>
@@ -241,3 +309,7 @@ variant filtering on real VCF inputs.
 The repository wrapper files are licensed under Apache-2.0. Upstream Merfin,
 meryl, meryl-utility, bundled source files, and related scripts are distributed
 under their own upstream terms.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
