@@ -8,6 +8,10 @@ Merfin uses k-mer counts to evaluate genome assemblies, filter variant calls and
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**Merfin 1.1** provides two programs. Select `merfin` after the launcher for k-mer based assembly evaluation, variant filtering and polishing, or `meryl` to count k-mers and inspect databases. GenomeScope and its fitted probability tables are separate.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
