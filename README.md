@@ -2,9 +2,14 @@
 
 Merfin uses k-mer counts to evaluate genome assemblies, filter variant calls and polish consensus sequences.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+Merfin is developed by the [Merfin project](https://github.com/arangrhie/merfin). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `merfin` · `1.1-r2` · [Upstream](https://github.com/arangrhie/merfin) · [TAFFISH Hub](https://taffish.github.io/en/apps/merfin/1.1-r2/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `merfin` · `1.1-r2`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/merfin/1.1-r2/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/merfin) and [GHCR](https://github.com/taffish/merfin/pkgs/container/merfin).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
