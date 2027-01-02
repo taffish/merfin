@@ -8,7 +8,7 @@ Merfin is developed by the [Merfin project](https://github.com/arangrhie/merfin)
 
 **TAFFISH Tool** · `merfin` · `1.1-r2`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/merfin/1.1-r2/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/merfin/1.1-r2/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/merfin) and [GHCR](https://github.com/taffish/merfin/pkgs/container/merfin).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
